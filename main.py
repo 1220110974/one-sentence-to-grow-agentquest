@@ -15,6 +15,8 @@ SENTENCE = (
 )
 
 def main() -> int:
+    # The gate requires 1 to 240 characters of UTF-8 text.
+    assert 1 <= len(SENTENCE) <= 240, "sentence must be 1-240 characters"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     # Local dev fallback: if /output is not writable, use ./output
     try:
